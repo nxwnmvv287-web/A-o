@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Ação Beneficente</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f6f8;
+  margin:0;
+}
+.container{
+  max-width:800px;
+  margin:auto;
+  background:#ffffff;
+  padding:20px;
+  margin-top:20px;
+  border-radius:10px;
+}
+h1{
+  text-align:center;
+  color:#1f2933;
+}
+.info{
+  background:#e9ecef;
+  padding:15px;
+  border-radius:8px;
+  margin-bottom:20px;
+}
+.numeros{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:8px;
+}
+.numero{
+  background:#198754;
+  color:white;
+  padding:10px;
+  text-align:center;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+}
+.numero:hover{
+  background:#145c32;
+}
+.botao{
+  margin:25px 0;
+  text-align:center;
+}
+.botao a{
+  background:#25d366;
+  color:white;
+  padding:15px 25px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.pix{
+  background:#fff3cd;
+  padding:15px;
+  border-radius:8px;
+}
+.footer{
+  text-align:center;
+  font-size:13px;
+  color:#666;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💚 Ação Beneficente</h1>
+
+  <div class="info">
+    <p><strong>Prêmio:</strong> R$ 1.000,00</p>
+    <p><strong>Valor por número:</strong> R$ 10,00</p>
+    <p><strong>Números:</strong> 001 ao 500</p>
+  </div>
+
+  <h3>Escolha seu número 👇</h3>
+  <div class="numeros" id="numeros"></div>
+
+  <div class="botao">
+    <a href="https://wa.me/5547992257857" target="_blank">
+      📲 Falar no WhatsApp
+    </a>
+  </div>
+
+  <div class="pix">
+    <p><strong>Pix (celular):</strong></p>
+    <p>📱 47 99225-7857</p>
+    <p>Após o pagamento, envie o comprovante no WhatsApp.</p>
+  </div>
+
+  <div class="footer">
+    Sorteio realizado após todos os números vendidos.
+  </div>
+</div>
+
+<script>
+const numerosDiv = document.getElementById("numeros");
+const whatsapp = "5547992257857";
+
+for(let i = 1; i <= 500; i++){
+  let num = i.toString().padStart(3, "0");
+  let div = document.createElement("div");
+  div.className = "numero";
+  div.innerText = num;
+  div.onclick = () => {
+    window.open(
+      `https://wa.me/${whatsapp}?text=Oi,%20quero%20participar%20da%20ação%20beneficente%20e%20escolher%20o%20número%20${num}`,
+      "_blank"
+    );
+  };
+  numerosDiv.appendChild(div);
+}
+</script>
+
+</body>
+</html>
